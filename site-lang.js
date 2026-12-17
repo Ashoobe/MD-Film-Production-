@@ -1,8 +1,8 @@
 (() => {
 const words={
- "Marc Dee | Haitian Recording Artist – Music, Videos & Booking": [
-  "Marc Dee – Artiste haïtien, musique, vidéos et réservations",
-  "Marc Dee – Atis ayisyen, mizik, videyo ak rezèvasyon"
+ "Marc Dee | UK-Based Haitian Recording Artist – Music & Booking": [
+  "Marc Dee – Artiste haïtien basé au Royaume-Uni",
+  "Marc Dee – Atis ayisyen ki baze nan Wayòm Ini"
  ],
  "Marc Dee home": [
   "Accueil Marc Dee",
@@ -52,9 +52,9 @@ const words={
   "Lecteur",
   "Jwe mizik"
  ],
- "Haiti / Recording artist": [
-  "Haïti / Artiste",
-  "Ayiti / Atis"
+ "Haitian artist / Based in the UK": [
+  "Artiste haïtien / Basé au Royaume-Uni",
+  "Atis ayisyen / Baze nan Wayòm Ini"
  ],
  "▶ Listen now": [
   "▶ Écouter",
@@ -160,9 +160,9 @@ const words={
   "Mon univers",
   "Mizik mwen"
  ],
- "I’m Marc Dee, an independent Haitian artist. My sound blends the rhythms of konpa, dancehall, Afrobeats and reggae with smooth melodies and late-night beats.": [
-  "Je suis Marc Dee, artiste haïtien indépendant. Ma musique mêle les rythmes du konpa, du dancehall, de l’afrobeats et du reggae à des mélodies douces qui accompagnent les fins de soirée.",
-  "Mwen se Marc Dee, yon atis ayisyen endepandan. Nan mizik mwen, mwen melanje rit konpa, dancehall, afrobeats ak rege ak melodi dous ki fè w anvi ret koute jis byen ta nan nuit."
+ "I’m Marc Dee, an independent Haitian artist based in the United Kingdom. My sound blends the rhythms of konpa, dancehall, Afrobeats and reggae with smooth melodies and late-night beats.": [
+  "Je suis Marc Dee, artiste haïtien indépendant basé au Royaume-Uni. Ma musique mêle les rythmes du konpa, du dancehall, de l’afrobeats et du reggae à des mélodies douces qui accompagnent les fins de soirée.",
+  "Mwen se Marc Dee, yon atis ayisyen endepandan ki baze nan Wayòm Ini. Nan mizik mwen, mwen melanje rit konpa, dancehall, afrobeats ak rege ak melodi dous ki fè w anvi ret koute jis byen ta nan nuit."
  ],
  "I write about love as I’ve lived it, from the first spark to the hard conversations that come later. When you hear a song of mine, I hope you recognize a little of your own story in it.": [
   "Je chante l’amour tel que je l’ai vécu, des premiers frissons aux conversations difficiles qui viennent parfois après. J’espère que vous retrouverez un peu de votre histoire dans mes chansons.",
@@ -492,9 +492,9 @@ const words={
   "Biographie",
   "Biyografi"
  ],
- "Marc Dee is an independent Haitian recording artist who blends konpa, dancehall, Afrobeats and reggae. He writes about love as he’s lived it, from the excitement of a first connection to the hard conversations that follow. Smooth melodies and late-night beats give those stories room to breathe.": [
-  "Marc Dee est un artiste haïtien indépendant qui mêle konpa, dancehall, afrobeats et reggae. Il chante l’amour tel qu’il l’a vécu, de l’émotion des premières rencontres aux conversations difficiles qui suivent. Ses mélodies douces et ses rythmes de fin de soirée laissent toute la place à ces histoires.",
-  "Marc Dee se yon atis ayisyen endepandan ki melanje konpa, dancehall, afrobeats ak rege. Li chante lanmou jan l viv li, soti nan premye kout kè a rive nan konvèsasyon ki pa fasil yo. Melodi dous li yo ak rit pou byen ta nan nuit bay istwa sa yo plas pou yo respire."
+ "Marc Dee is an independent Haitian recording artist based in the United Kingdom. He blends konpa, dancehall, Afrobeats and reggae. He writes about love as he’s lived it, from the excitement of a first connection to the hard conversations that follow. Smooth melodies and late-night beats give those stories room to breathe.": [
+  "Marc Dee est un artiste haïtien indépendant basé au Royaume-Uni. Il mêle konpa, dancehall, afrobeats et reggae. Il chante l’amour tel qu’il l’a vécu, de l’émotion des premières rencontres aux conversations difficiles qui suivent. Ses mélodies douces et ses rythmes de fin de soirée laissent toute la place à ces histoires.",
+  "Marc Dee se yon atis ayisyen endepandan ki baze nan Wayòm Ini. Li melanje konpa, dancehall, afrobeats ak rege. Li chante lanmou jan l viv li, soti nan premye kout kè a rive nan konvèsasyon ki pa fasil yo. Melodi dous li yo ak rit pou byen ta nan nuit bay istwa sa yo plas pou yo respire."
  ],
  "Music & video": [
   "Musique et vidéo",
