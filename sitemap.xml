@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://marcdee.com/</loc></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://marcdee.com/</loc><image:image><image:loc>https://marcdee.com/COVER%201%20VINI%20PI%20PREM.webp</image:loc></image:image><image:image><image:loc>https://marcdee.com/official.webp</image:loc></image:image><image:image><image:loc>https://marcdee.com/testting.webp</image:loc></image:image><image:image><image:loc>https://marcdee.com/Marc%20Dee1.webp</image:loc></image:image><image:image><image:loc>https://marcdee.com/MY%20COVER.webp</image:loc></image:image><image:image><image:loc>https://marcdee.com/Marc%20Dee%20cover%20Album.webp</image:loc></image:image></url>
 <url><loc>https://marcdee.com/press.html</loc></url>
 <url><loc>https://marcdee.com/privacy.html</loc></url>
 </urlset>
