@@ -246,14 +246,17 @@ article .share{margin-top:20px}
 <a id="bookingEmail" href="mailto:Info@marcdee.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Info@marcdee.com</a>
 <a href="tel:+447815554725" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 3-3 3A19 19 0 0 1 2 5q0-3 3-3Z"/></svg>+44 7815 554725</a>
 </div></div>
-<form id="inquiry">
+<form id="inquiry" action="https://formsubmit.co/info@marcdee.com" method="POST" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="Marc Dee | Website inquiry">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
 <h3>Contact Marc Dee</h3>
-<div class="pair"><label>Your name<input name="sender" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
-<label>Your email<input type="email" name="reply" autocomplete="email" maxlength="150" required></label></div>
+<div class="pair"><label>Your name<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+<label>Your email<input type="email" name="email" autocomplete="email" maxlength="150" required></label></div>
 <label>What’s this about?<select name="topic" required><option value="">Choose a topic</option><option>Live booking</option><option>Collaboration or feature</option><option>Press or interview</option><option>General inquiry</option></select></label>
-<label>Message<textarea name="note" rows="4" maxlength="1000" required placeholder="For bookings, include the date, city and venue."></textarea></label>
-<p>Open your email app to review and send your message.</p>
-<div class="actions"><button class="cta primary" type="submit">Open email app ↗</button><button type="button" id="copyNote">Copy message</button></div>
+<label>Message<textarea name="message" rows="4" maxlength="1000" required placeholder="For bookings, include the date, city and venue."></textarea></label>
+<p>FormSubmit forwards your message to Marc Dee. Complete any verification in the new tab to finish sending.</p>
+<div class="actions"><button class="cta primary" type="submit">Send message ↗</button><button type="button" id="copyNote">Copy message</button></div>
 <p role="status" id="feedback" hidden></p>
 <textarea readonly aria-label="Message to copy" hidden id="copyFallback"></textarea>
 </form></section><dialog id="single" aria-label="Apple Music preview"><div class="row"><strong>Apple Music</strong><button aria-label="Close preview">×</button></div></dialog></main><footer>
@@ -448,18 +451,19 @@ addEventListener('scroll',scrollEffects,{passive:true});scrollEffects();
 const inquiry=$('#inquiry'),feedback=$('#feedback'),fallbackText=$('#copyFallback');
 function draft(){
  const fields=inquiry.elements;
- fields.note.setCustomValidity(fields.note.value.trim()?'':'Please enter a message.');
+ fields.message.setCustomValidity(fields.message.value.trim()?'':'Please enter a message.');
  if(!inquiry.reportValidity())return;
  const subject='Marc Dee | '+fields.topic.value;
- const body=fields.note.value.trim()+'\r\n\r\n'+fields.sender.value.trim()+'\r\n'+fields.reply.value.trim();
+ const body=fields.message.value.trim()+'\r\n\r\n'+fields.namedItem("name").value.trim()+'\r\n'+fields.email.value.trim();
  return {subject,body};
 }
 function inform(text){feedback.hidden=false;feedback.textContent=text}
-inquiry.oninput=()=>{inquiry.elements.note.setCustomValidity('');feedback.hidden=true;fallbackText.hidden=true};
+inquiry.oninput=()=>{inquiry.elements.message.setCustomValidity('');feedback.hidden=true;fallbackText.hidden=true};
 inquiry.onsubmit=e=>{
- e.preventDefault();const message=draft();if(!message)return;
- inform('Finish sending in your email app. If it didn’t open, copy your message and email it to '+$('#bookingEmail').textContent.trim()+'.');
- location.href=$('#bookingEmail').href+'?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
+ const message=draft();
+ if(!message){e.preventDefault();return}
+ inquiry.elements.namedItem('_subject').value=message.subject;
+ inform('Check the new tab for confirmation. If it doesn’t open, copy your message and email '+$('#bookingEmail').textContent.trim()+'.');
 };
 $('#copyNote').onclick=async()=>{
  const message=draft();if(!message)return;
