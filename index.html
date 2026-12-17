@@ -92,10 +92,32 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 #inquiry [hidden]{display:none}
 @media(max-width:1080px){#inquiry .pair{grid-template-columns:1fr}}
 @media(max-width:850px){#booking{grid-template-columns:1fr;gap:36px}#booking h2 span{display:inline}#booking h2{font-size:clamp(43px,9.5vw,75px)}#booking .direct{margin-top:21px}#inquiry{gap:16px}}
+
+.menu-toggle,.mobile-home{display:none}
+@media(max-width:900px){
+ html{scroll-padding-top:70px}
+ header{flex-wrap:nowrap;gap:12px;padding-block:12px}
+ header:has(.menu-toggle[aria-expanded="true"]){z-index:8;background:#090a1cf7}
+ header .sound{margin-left:auto;min-height:44px}
+ .menu-toggle{order:2;width:44px;height:44px;display:grid;place-content:center;gap:5px;border:1px solid #ffffff50;border-radius:50%;background:#101126aa;flex:none}
+ .menu-toggle span{display:block;width:20px;height:2px;background:currentColor;transition:transform .22s,opacity .18s}
+ .menu-toggle[aria-expanded="true"]{color:var(--hot);border-color:currentColor}
+ .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+ .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+ .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+ #main-nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(125deg,#090a1c 50%,#211439);padding:4px var(--pad) 18px;box-shadow:0 20px 40px #0006;letter-spacing:.08em;font-size:15px}
+ .menu-toggle[aria-expanded="true"] + #main-nav{display:block;animation:menu-in .22s ease-out}
+ #main-nav a{display:flex;align-items:center;justify-content:space-between;border-top:var(--hair);min-height:52px;padding:0 5px}
+ #main-nav a:after{content:'↘';font-size:19px;color:var(--hot)}
+ #main-nav a:focus-visible{outline-offset:-2px}
+}
+@media(max-width:360px){header{gap:6px}header .sound{letter-spacing:.03em;padding-inline:9px}}
+@keyframes menu-in{from{opacity:0;transform:translateY(-8px)}}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
-<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Contact</a></nav>
+<button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="main-nav" aria-label="Main"><a class="mobile-home" href="#home">Home</a><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Contact</a></nav>
 <button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
 <main><section id="home">
 <div class="art"><img alt="" fetchpriority="high" src="official.webp"></div><div class="orbit"></div>
@@ -163,6 +185,26 @@ document.querySelectorAll('img[src]').forEach(img=>{
 });
 const $=s=>document.querySelector(s), deck=$('#deck'), sound=$('.sound'), mini=$('#mini'), motion=matchMedia('(prefers-reduced-motion: reduce)');
 $('#year').textContent=new Date().getFullYear();
+
+const menuButton=$('.menu-toggle'),mainNav=$('#main-nav'),smallScreen=matchMedia('(max-width:900px)');
+function setMenu(open){
+ menuButton.setAttribute('aria-expanded',String(open));
+ menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menuButton.onclick=()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',event=>{
+ if(!menuButton.contains(event.target))setMenu(false);
+});
+document.addEventListener('focusin',event=>{
+ if(!mainNav.contains(event.target)&&!menuButton.contains(event.target))setMenu(false);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
+  event.stopImmediatePropagation();setMenu(false);menuButton.focus();
+ }
+});
+smallScreen.addEventListener('change',()=>setMenu(false));
+window.addEventListener('hashchange',()=>setMenu(false));
 function compact(value){
  deck.classList.toggle('mini',value);
  mini.textContent=value?'Expand':'Minimize';
