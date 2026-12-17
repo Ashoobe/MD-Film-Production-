@@ -200,6 +200,8 @@ article .share{margin-top:20px}
 @media(max-height:540px) and (orientation:landscape) and (max-width:760px){
  #home{min-height:490px;padding-top:85px}.art{bottom:0}
 }
+#inquiry #feedback{padding:14px;border-left:3px solid var(--hot);background:#202440;color:white;overflow-wrap:anywhere}
+#inquiry button:disabled{opacity:.65;cursor:wait}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
@@ -255,8 +257,8 @@ article .share{margin-top:20px}
 <label>Your email<input type="email" name="email" autocomplete="email" maxlength="150" required></label></div>
 <label>What’s this about?<select name="topic" required><option value="">Choose a topic</option><option>Live booking</option><option>Collaboration or feature</option><option>Press or interview</option><option>General inquiry</option></select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required placeholder="For bookings, include the date, city and venue."></textarea></label>
-<p>FormSubmit forwards your message to Marc Dee. Complete any verification in the new tab to finish sending.</p>
-<div class="actions"><button class="cta primary" type="submit">Send message ↗</button><button type="button" id="copyNote">Copy message</button></div>
+<p>FormSubmit forwards your inquiry to info@marcdee.com.</p>
+<div class="actions"><button class="cta primary" type="submit">Send message</button><button type="button" id="copyNote">Copy message</button></div>
 <p role="status" id="feedback" hidden></p>
 <textarea readonly aria-label="Message to copy" hidden id="copyFallback"></textarea>
 </form></section><dialog id="single" aria-label="Apple Music preview"><div class="row"><strong>Apple Music</strong><button aria-label="Close preview">×</button></div></dialog></main><footer>
@@ -459,11 +461,40 @@ function draft(){
 }
 function inform(text){feedback.hidden=false;feedback.textContent=text}
 inquiry.oninput=()=>{inquiry.elements.message.setCustomValidity('');feedback.hidden=true;fallbackText.hidden=true};
-inquiry.onsubmit=e=>{
+const sendButton=inquiry.querySelector('[type="submit"]');
+inquiry.onsubmit=async e=>{
+ e.preventDefault();
+ if(sendButton.disabled)return;
  const message=draft();
- if(!message){e.preventDefault();return}
- inquiry.elements.namedItem('_subject').value=message.subject;
- inform('Check the new tab for confirmation. If it doesn’t open, copy your message and email '+$('#bookingEmail').textContent.trim()+'.');
+ if(!message)return;
+ const data=new FormData(inquiry);
+ if(data.get('_honey'))return;
+ data.set('_subject',message.subject);
+ const controls=[...inquiry.elements].filter(x=>!x.disabled);
+ controls.forEach(x=>x.disabled=true);
+ sendButton.textContent='Sending…';
+ inform('Sending your message…');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),25000);
+ const help=' Your message is still here. Copy it and email info@marcdee.com directly.';
+ try{
+  const response=await fetch(inquiry.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
+   method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,credentials:'omit'
+  });
+  const result=await response.json().catch(()=>({}));
+  if(/activat|confirm your email|verify your email/i.test(String(result.message||''))){
+   inform('The contact form is awaiting mailbox verification.'+help);
+  }else if(response.ok&&String(result.success)==='true'){
+   inquiry.reset();fallbackText.hidden=true;
+   inform('Thank you. Your message was submitted to Marc Dee.');
+  }else{
+   inform('The form service could not confirm submission ('+response.status+').'+help);
+  }
+ }catch(error){
+  inform((error.name==='AbortError'?'The request timed out.':'Could not reach the form service.')+help);
+ }finally{
+  clearTimeout(timer);controls.forEach(x=>x.disabled=false);sendButton.textContent='Send message';
+ }
 };
 $('#copyNote').onclick=async()=>{
  const message=draft();if(!message)return;
