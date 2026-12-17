@@ -113,6 +113,18 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 }
 @media(max-width:360px){header{gap:6px}header .sound{letter-spacing:.03em;padding-inline:9px}}
 @keyframes menu-in{from{opacity:0;transform:translateY(-8px)}}
+
+.art img{position:absolute;inset:0;transition:opacity 1.25s ease-in-out}
+.art img:nth-child(2){object-position:50% 5%}
+.art img:nth-child(3){object-position:42% 17%}
+.art img{opacity:0;transition:none}
+.art img.outgoing{opacity:1}
+.art img.outgoing{z-index:1}
+.art img.shown{z-index:2;opacity:1;transition:opacity 1.25s ease-in-out}
+
+@media(max-width:760px){.art img:nth-child(2){object-position:52% 10%}.art img:nth-child(3){object-position:43% 16%}}
+#rotation svg{vertical-align:middle;width:16px;height:16px;fill:currentColor}
+@media(max-width:400px){.bottom.row,.switch{gap:6px}.switch span{letter-spacing:.04em}}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
@@ -120,11 +132,11 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 <nav id="main-nav" aria-label="Main"><a class="mobile-home" href="#home">Home</a><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Contact</a></nav>
 <button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
 <main><section id="home">
-<div class="art"><img alt="" fetchpriority="high" src="official.webp"></div><div class="orbit"></div>
+<div class="art"><img class="shown" alt="" fetchpriority="high" src="official.webp"><img alt="" fetchpriority="low" src="COVER%201%20VINI%20PI%20PREM.webp"><img alt="" fetchpriority="low" src="testting.webp"></div><div class="orbit"></div>
 <div><div class="tag">Haiti &nbsp; / &nbsp; Recording artist</div>
 <h1>Marc <span>Dee</span></h1>
 <div class="actions"><a class="cta primary" href="#music">▶ &nbsp; Listen now</a><a class="cta" href="#video">Watch video &nbsp; ↘</a></div></div>
-<div class="row bottom"><a href="#music"><b>↓</b>Scroll</a><div class="switch"><span>01 / 03</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div></div></section>
+<div class="row bottom"><a href="#music"><b>↓</b>Scroll</a><div class="switch"><span>01 / 03</span><button aria-label="Previous photo">←</button><button id="rotation" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><button aria-label="Next photo">→</button></div></div></section>
 <div class="ticker" aria-hidden="true"><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span></div>
 <section id="music"><div class="tag">01 &nbsp; / &nbsp; Music</div><h2>Latest releases</h2>
 <div class="grid"><article><div class="cover"><img loading="lazy" src="Marc%20Dee1.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee feat. Haitian Mack</small><a href="https://music.apple.com/us/album/vakans-feat-haitian-mack-single/6790764166" target="_blank" rel="noopener noreferrer">Vakans <span>↗</span></a><button class="track">▶ &nbsp; Preview on Apple Music</button></article>
@@ -225,12 +237,46 @@ photos.forEach((img,i)=>img.parentElement.onclick=()=>showPhoto(i));
 const controls=viewer.querySelectorAll('button');
 controls[0].onclick=()=>showPhoto(photo-1);controls[1].onclick=()=>viewer.close();controls[2].onclick=()=>showPhoto(photo+1);
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showPhoto(photo-1);if(e.key==='ArrowRight')showPhoto(photo+1)};
-document.querySelectorAll('.switch button').forEach((btn,i)=>btn.onclick=()=>{
- slide=(slide+(i?1:2))%3;
- const img=$('.art img');img.src=photos[[5,3,1][slide]].src;
- $('.switch span').textContent='0'+(slide+1)+' / 03';
- if(!motion.matches)img.animate([{opacity:.3},{opacity:1}],{duration:500});
-});
+const portraits=[...document.querySelectorAll('.art img')], rotation=$('#rotation');
+let paused=motion.matches,homeVisible=false,slideTimer,requestId=0;
+function schedulePhoto(){
+ clearTimeout(slideTimer);
+ if(!paused&&homeVisible&&!document.hidden)slideTimer=setTimeout(()=>changePhoto(1),5500);
+}
+async function changePhoto(direction){
+ clearTimeout(slideTimer);
+ const id=++requestId;
+ for(let step=1;step<portraits.length;step++){
+  const next=(slide+direction*step+portraits.length)%portraits.length;
+  try{await portraits[next].decode()}catch{continue}
+  if(id!==requestId)return;
+  // Only the incoming photo fades over the previous, fully opaque portrait.
+  portraits.forEach((image,n)=>{
+   image.classList.toggle('outgoing',n===slide);
+   image.classList.toggle('shown',n===next);
+  });
+  slide=next;
+  $('.switch span').textContent='0'+(slide+1)+' / 03';
+  break;
+ }
+ if(id===requestId)schedulePhoto();
+}
+function setRotation(stop){
+ paused=stop;
+ if(stop)requestId++;
+ rotation.setAttribute('aria-label',stop?'Play slideshow':'Pause slideshow');
+ rotation.querySelector('path').setAttribute('d',stop?'M3 1L15 8 3 15Z':'M3 2h4v12H3zM9 2h4v12H9z');
+ schedulePhoto();
+}
+rotation.onclick=()=>setRotation(!paused);
+$('.switch button:first-of-type').onclick=()=>changePhoto(-1);
+$('.switch button:last-of-type').onclick=()=>changePhoto(1);
+setRotation(paused);
+motion.addEventListener('change',e=>{if(e.matches)setRotation(true)});
+document.addEventListener('visibilitychange',schedulePhoto);
+new IntersectionObserver(([entry])=>{
+ homeVisible=entry.isIntersecting;schedulePhoto();
+}).observe($('#home'));
 let widget,ready=false;
 const toggle=$('#toggle'), volume=$('.mix input');
 function state(playing){
@@ -286,7 +332,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 document.querySelectorAll('h2,article,.portrait,.links,.gallery').forEach(el=>reveal.observe(el));
 function scrollEffects(){
  $('header').classList.toggle('dark',scrollY>25);
- if(!motion.matches)$('.art img').style.transform='translateY('+Math.min(innerHeight,scrollY)*.17+'px) scale(1.04)';
+ if(!motion.matches)portraits.forEach(img=>img.style.transform='translateY('+Math.min(innerHeight,scrollY)*.17+'px) scale(1.04)');
  const current=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.5).pop();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current?.id));
 }
