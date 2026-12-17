@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marc Dee | UK-Based Haitian Recording Artist – Music & Booking</title>
 <meta name="description" content="Marc Dee is a Haitian recording artist based in the United Kingdom. Hear his blend of konpa, dancehall, Afrobeats and reggae, watch Vini Pi Prem or book a show.">
 <link rel="canonical" href="https://marcdee.com/">
@@ -227,7 +227,7 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 @media(min-width:901px) and (max-width:1150px){#main-nav{gap:1.5vw;font-size:11px;letter-spacing:.06em}}
 @media(min-width:851px){#booking>div:first-of-type{position:sticky;top:125px}}
 @media(max-width:850px){#booking{gap:24px}#booking h2{margin:14px 0}#booking p{font-size:16px}#inquiry .requestModes button{font-size:13px}#booking .direct{gap:10px}}
-</style><link rel="stylesheet" href="site-lang.css?v=2"><script defer src="site-lang.js?v=3"></script><script defer src="metrics.js"></script><style>#home .orbit{display:none}
+</style><link rel="stylesheet" href="site-lang.css?v=3"><script defer src="site-lang.js?v=4"></script><script defer src="metrics.js"></script><style>#home .orbit{display:none}
 #home canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:screen;mask-image:radial-gradient(ellipse 28% 54% at 67% 27%,transparent 54%,#000 100%)}
 #home:before{content:"";position:absolute;inset:-15%;pointer-events:none;z-index:-4;background:radial-gradient(ellipse 38% 59% at 37% 50%,#c32b84a6,transparent),radial-gradient(ellipse 29% 42% at 24% 12%,#3744c9a6,transparent);animation:md-aurora 10s ease-in-out infinite alternate}
 @keyframes md-aurora{from{transform:translate(-6%,3%) rotate(-9deg)}to{transform:translate(5%,-5%) rotate(9deg)}}
@@ -319,6 +319,12 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 <a target="_blank" rel="noopener noreferrer" href="https://x.com/MARCDEE20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>X / Twitter</a></div>
 <div class="credits"><span>© <span id="year"></span> Marc Dee. All rights reserved.</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a><button type="button" id="md-preferences">Cookie settings</button><a href="#home">Back to top ↑</a></div>
 <div class="md-credit"><span>Designed and developed by</span> <a href="https://ashoobe.github.io/my-profile-website/" target="_blank" rel="noopener noreferrer">Hlay Aliotte</a></div></footer>
+<nav class="quick-nav" aria-label="Quick links">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg><span>Home</span></a>
+  <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l12-3v12M9 10l12-3M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Work</span></a>
+  <a href="mailto:Info@marcdee.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM2 6l10 8L22 6"/></svg><span>Email</span></a>
+  <a href="#booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><span>Book Now</span></a>
+</nav>
 <dialog id="shareBox" aria-labelledby="shareTitle">
 <div class="row"><h3 id="shareTitle">Share</h3><button aria-label="Close sharing" id="dismissShare">×</button></div>
 <input id="sharedURL" aria-label="Link to share" readonly>
@@ -493,7 +499,13 @@ function scrollEffects(){
  $('header').classList.toggle('dark',scrollY>25);
  if(!motion.matches)portraits.forEach(img=>img.style.transform='translateY('+Math.min(innerHeight,scrollY)*.17+'px) scale(1.04)');
  const current=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.5).pop();
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(current?.id==='booking'&&$('#eventFields').hidden?'#contact':'#'+current?.id)));
+ const activeHash=current?.id==='booking'&&$('#eventFields').hidden?'#contact':'#'+current?.id;
+ mainNav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash===activeHash));
+ const quickHash=['#gallery','#video'].includes(activeHash)?'#music':activeHash;
+ document.querySelectorAll('.quick-nav a').forEach(a=>{
+  if(a.hash===quickHash)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
 }
 addEventListener('scroll',scrollEffects,{passive:true});scrollEffects();
  

@@ -33,3 +33,28 @@ html:not([lang=en]) #inquiry .requestModes button{font-size:clamp(12px,1vw,15px)
 @media(max-width:620px){#md-lang{gap:5px;padding:0 9px}#md-lang b{font-size:12px}#md-lang svg:first-child{width:16px}}
 @media(max-width:405px){header .sound{font-size:0!important;gap:0;width:44px;padding:0!important;justify-content:center}nav:has(.md-lang) img{display:none}}
 @media(max-width:360px){nav:has(.md-lang){font-size:12px;gap:6px}}
+
+.quick-nav{display:none}
+@media(max-width:760px){
+ html{--dock:calc(66px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+ body{padding-bottom:var(--dock)}
+ .quick-nav{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+  position:fixed;left:0;right:0;bottom:0;z-index:7;width:100%;height:var(--dock);margin:0;
+  padding:6px max(5px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+  border-top:1px solid #ffffff26;background:#0a0a1bef;backdrop-filter:blur(18px);
+  font:700 12px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:normal;text-transform:none
+ }
+ .quick-nav a{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#eeeefb;text-decoration:none;border-radius:13px}
+ .quick-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .quick-nav a[aria-current],.quick-nav a:hover{color:#ffda84}
+ .quick-nav a:last-child{background:#ffd279;color:#100e20}
+ .quick-nav a:last-child[aria-current]{background:#ffe5ac}
+ .quick-nav a:focus-visible{outline:2px solid #67f4ff;outline-offset:1px}
+ #deck,body #md-choice{bottom:calc(var(--dock) + 8px);max-height:calc(100vh - var(--dock) - 24px);max-height:calc(100dvh - var(--dock) - 24px);overflow:auto}
+ #main-nav{max-height:calc(100dvh - 72px - var(--dock))}
+ #home{min-height:max(calc(100svh - var(--dock)),690px)}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:760px){
+ #home{min-height:100svh}
+}

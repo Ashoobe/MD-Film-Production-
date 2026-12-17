@@ -1,5 +1,9 @@
 (() => {
 const words={
+ "Quick links": ["Accès rapide","Lyen rapid"],
+ "Work": ["Musique","Mizik"],
+ "Email": ["E-mail","Imèl"],
+ "Book Now": ["Réserver","Rezève"],
  "Marc Dee | UK-Based Haitian Recording Artist – Music & Booking": [
   "Marc Dee – Artiste haïtien basé au Royaume-Uni",
   "Marc Dee – Atis ayisyen ki baze nan Wayòm Ini"
