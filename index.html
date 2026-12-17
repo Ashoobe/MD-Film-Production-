@@ -215,7 +215,7 @@ article .share{margin-top:20px}
 .requestModes button{flex:1;min-height:44px;font-size:14px;border-radius:24px;color:#dfdeef;font-weight:700}
 .requestModes button[aria-pressed="true"]{background:var(--hot);color:#09091b}
 .requestModes button:hover{box-shadow:inset 0 0 0 1px var(--hot)}
-#main-nav a[href="#booking"]{color:var(--hot)}
+section#booking{padding-top:clamp(40px,5vw,88px)}
 @media(min-width:901px) and (max-width:1150px){#main-nav{gap:1.5vw;font-size:11px;letter-spacing:.06em}}
 @media(min-width:851px){#booking>div:first-of-type{position:sticky;top:125px}}
 @media(max-width:850px){#booking{gap:24px}#booking h2{margin:14px 0}#booking p{font-size:16px}#inquiry .requestModes button{font-size:13px}#booking .direct{gap:10px}}
@@ -528,7 +528,7 @@ function routeInquiry(){
 }
 function syncMode(){
  updateMode();
- if(location.hash==='#booking'||location.hash==='#contact')history.replaceState(null,'',bookingMode()?'#booking':'#contact');
+ history.replaceState(null,'',bookingMode()?'#booking':'#contact');
 }
 $('#bookMode').onclick=()=>{chooseMode(true);syncMode()};
 $('#contactMode').onclick=()=>{chooseMode(false);syncMode()};
@@ -537,6 +537,22 @@ flexDate.onchange=updateDate;
 eventDate.onfocus=updateDate;
 window.addEventListener('hashchange',routeInquiry);
 updateMode();routeInquiry();
+const initialInquiryHash=location.hash;
+if(['#booking','#contact'].includes(initialInquiryHash)){
+ let interacted=false;
+ for(const event of ['pointerdown','wheel','touchstart','keydown']){
+  window.addEventListener(event,()=>{interacted=true},{once:true,passive:true});
+ }
+ window.addEventListener('load',async()=>{
+  await document.fonts.ready;
+  requestAnimationFrame(()=>{
+   if(!interacted&&location.hash===initialInquiryHash){
+    $('#booking').scrollIntoView({behavior:'instant',block:'start'});
+    scrollEffects();
+   }
+  });
+ },{once:true});
+}
 inquiry.onsubmit=async e=>{
  e.preventDefault();
  if(sendButton.disabled)return;
