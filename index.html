@@ -11,7 +11,7 @@
 #home{min-height:100svh;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:120px var(--pad) 115px;background:radial-gradient(ellipse at 78% 38%,#ffac63,#ef3719 33%,#7f173a 55%,#160e27 80%)}
 .art{position:absolute;inset:0 0 0 22%;z-index:-3;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 45%)}.art img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:contrast(1.2) grayscale(1);opacity:.92}.art:after,#home:after{content:'';position:absolute;inset:0;pointer-events:none}.art:after{background:linear-gradient(135deg,#6924f5,#ff4521 60%,#ffbc68);mix-blend-mode:hard-light}#home:after{z-index:-1;background:linear-gradient(0deg,#0d0b10 0%,transparent 32%),linear-gradient(90deg,#0c0816ec,transparent 73%),repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 4px)}
 .orbit{position:absolute;width:65vw;height:29vw;left:42%;top:30%;border:1px solid #ffdbac99;border-radius:100%;transform:rotate(-32deg);animation:float 9s ease-in-out infinite alternate;z-index:-2}.orbit:before{content:'✦';position:absolute;left:49%;top:-.65em;font-size:42px}@keyframes float{to{transform:rotate(-22deg) translateY(4%)}}
-h1,h2,.ticker{font:400 clamp(80px,11vw,200px)/.96 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em}h1{font-size:min(17vw,30vh);line-height:.9;margin:26px 0 36px;transform:skew(-6deg);animation:enter .95s both}h1 span{display:block;background:linear-gradient(165deg,#ffce7f,#ff5429 52%,#ff276c);color:transparent;background-clip:text}.actions{display:flex;flex-wrap:wrap;gap:12px}.cta{justify-content:center;padding:17px 25px;background:#17101877}.primary,.cta:hover{background:var(--hot);color:#100c10;border-color:transparent}.primary:hover{background:#ffebd3}.bottom{position:absolute;bottom:30px;left:var(--pad);right:var(--pad);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.bottom b{color:var(--hot);margin-right:10px}.ticker{display:flex;overflow:hidden;white-space:nowrap;font-size:clamp(30px,4vw,82px);background:var(--hot);color:#100a11;padding:18px 0}.ticker span{animation:slide 24s linear infinite;flex:none;min-width:100%;text-align:center}@keyframes slide{to{transform:translateX(-100%)}}
+h1,h2,.ticker{font:400 clamp(80px,11vw,200px)/.96 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em}h1{font-size:min(17vw,25vh);line-height:.9;margin:26px 0 36px;transform:skew(-6deg);animation:enter .95s both}h1 span{display:block;background:linear-gradient(165deg,#ffce7f,#ff5429 52%,#ff276c);color:transparent;background-clip:text}.actions{display:flex;flex-wrap:wrap;gap:12px}.cta{justify-content:center;padding:17px 25px;background:#17101877}.primary,.cta:hover{background:var(--hot);color:#100c10;border-color:transparent}.primary:hover{background:#ffebd3}.bottom{position:absolute;bottom:30px;left:var(--pad);right:var(--pad);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.bottom b{color:var(--hot);margin-right:10px}.ticker{display:flex;overflow:hidden;white-space:nowrap;font-size:clamp(30px,4vw,82px);background:var(--hot);color:#100a11;padding:18px 0}.ticker span{animation:slide 24s linear infinite;flex:none;min-width:100%;text-align:center}@keyframes slide{to{transform:translateX(-100%)}}
 section:not(#home){padding:9vw var(--pad)}h2{margin:20px 0 4vw;font-size:clamp(64px,8vw,170px)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}article{padding:24px 0;border-top:var(--hair)}article a,.links a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:clamp(22px,2.6vw,55px);letter-spacing:-.04em}article a{margin:14px 0 22px}article small{color:#ccbac6}iframe{display:block;width:100%;border:none;border-radius:12px}.platforms{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px}.platforms a{border-bottom:var(--hair);padding:8px 0}
 #video{background:linear-gradient(155deg,#29154c,#100a16 70%)}.screen{position:relative;aspect-ratio:16/9;width:100%;display:block;overflow:hidden;background:#241732}.screen img,.screen iframe{width:100%;height:100%;object-fit:cover;transition:transform .8s}.screen:hover img{transform:scale(1.05)}.screen span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:var(--hot);color:#100a11;font-size:26px;padding:30px;border-radius:50%;line-height:1}.screen+.platforms{margin-top:12px}
 #about{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.portrait{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(30deg,#5732c3,#fd522c)}.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:luminosity}p{font-size:clamp(19px,2vw,39px);line-height:1.5;letter-spacing:-.025em}p+p{margin-top:1em;color:#cdc1cf}#connect{background:linear-gradient(125deg,#ff642d,#d42453 65%,#5126ab)}#connect h2{font-size:12vw}.links a{border-top:var(--hair);padding:15px 0}.links a:hover{transform:translateX(8px);color:#ffe293}footer{padding:32px var(--pad) 110px}
@@ -25,24 +25,65 @@ section:not(#home){padding:9vw var(--pad)}h2{margin:20px 0 4vw;font-size:clamp(6
 h1 span{background-image:linear-gradient(155deg,#ffc092,#ff5935 35%,#fa2277 70%,#b84aff)}
 .cover{aspect-ratio:1;overflow:hidden;margin-bottom:20px;background:linear-gradient(145deg,#ff9967,#f03465 55%,#531c4d)}article:last-child .cover{background:linear-gradient(135deg,#633ad5,#341469 50%,#1490be)}.cover img{width:100%;height:100%;object-fit:cover;transition:transform .65s}article:hover img{transform:scale(1.06)}
 .portrait{background:radial-gradient(circle at 68% 30%,#ff977b,#ef405e 47%,#441c93);padding-top:5%}.portrait img{filter:none;mix-blend-mode:normal;object-position:50% top}.screen img{object-position:50% 28%}.screen span{left:72%}
-@media(max-width:760px){.art{inset:0 0 14%;mask-image:linear-gradient(#000 57%,transparent)}.art img{object-position:30% 18%}#home:after{background:linear-gradient(0deg,#0d0b10 0%,#0d0b1080 35%,transparent 61%)}.orbit{left:0;top:34%}.portrait{aspect-ratio:4/5}h1{font-size:min(27vw,15vh)}}
+@media(max-width:760px){.art{inset:0 0 14%;mask-image:linear-gradient(#000 57%,transparent)}.art img{object-position:30% 18%}#home:after{background:linear-gradient(0deg,#0d0b10 0%,#0d0b1080 35%,transparent 61%)}.orbit{left:0;top:34%}.portrait{aspect-ratio:4/5}h1{font-size:min(27vw,13vh)}}
 #about:has(.portrait[hidden]){grid-template-columns:1fr;max-width:1200px;margin:auto}
+section:focus{outline:none}.art img{will-change:transform}.screen img{object-position:50% 11%}
+@media(min-width:761px) and (max-width:1050px){.grid{gap:14px}.platforms{gap:12px}.art{left:32%}}
+@media(max-width:760px){.art{top:48px;bottom:24%}.art img{object-position:31% 15%}.tag{letter-spacing:.08em}#home .tag{text-shadow:0 1px 5px black}.bottom{bottom:22px}#home{padding-bottom:75px}}
+@media(max-height:550px) and (orientation:landscape){#home{padding-block:110px 70px}h1{font-size:20vh;margin:10px 0 20px}.art{left:40%;bottom:0}.bottom{bottom:15px}}
+
+:root{--hot:#67f4ff;color:white;background:#090917}
+nav{gap:2.6vw}.tag,nav a.active,a:hover,button:hover{color:var(--hot)}
+#home{background:radial-gradient(ellipse at 33% 65%,#7e1266,transparent 55%),linear-gradient(115deg,#08091d,#221037 50%,#062b65)}
+.art{left:33%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+#home:after{background:linear-gradient(0deg,#080916,transparent 30%),linear-gradient(90deg,#05071870,transparent 63%)}
+.orbit{opacity:.76;left:36%;top:38%}
+h1{font-size:min(16vw,24svh);letter-spacing:-.043em;margin-left:.035em}
+h1 span{background-image:linear-gradient(110deg,#83fcff,#3ecaff 44%,#867dff 85%);padding-bottom:.06em}
+.primary{box-shadow:0 0 44px #42f7ff32}.cta:hover{transform:translateY(-4px)}
+.bottom a{display:flex;align-items:center}.bottom b{font-size:24px}
+#home .tag{display:flex;align-items:center;gap:14px}#home .tag:before{content:"";height:2px;width:38px;background:currentColor}
+.switch{display:flex;gap:10px;align-items:center}
+.switch button,dialog button{border:var(--hair);border-radius:50%;width:44px;height:44px;font-size:22px;background:#09091c88}.switch button:hover,dialog button:hover{background:var(--hot);color:#090917}
+.switch span{margin-right:10px;font-variant-numeric:tabular-nums}
+#gallery{background:#131029}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery button{overflow:hidden;aspect-ratio:1;background:linear-gradient(140deg,#889aff,#352076)}
+.gallery button:nth-child(3){background:linear-gradient(45deg,#ba2867,#ff9658)}
+.gallery button:nth-child(5){background:#202048}
+.gallery img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.gallery button:hover img{transform:scale(1.055)}
+dialog{background:#15142b;border:none;padding:0;color:white;max-width:94vw;max-height:94svh}dialog::backdrop{background:#030415ed}
+dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row{padding:8px 16px}
+#booking{background:radial-gradient(ellipse at bottom right,#27206c,transparent)}
+#booking a{display:inline-block;font-size:clamp(17px,3.6vw,70px);border-bottom:1px solid var(--hot);margin-top:22px}
+#connect{background:linear-gradient(130deg,#7222bd,#d62164 75%,#ff632e)}#connect h2{font-size:9vw}
+#deck{background:#101024f7;backdrop-filter:blur(20px);width:min(390px,94vw)}
+#deck .row{gap:8px;font-size:14px}#deck.mini{width:min(300px,94vw)}#deck.mini .mix{display:none}
+.mix{padding:10px 0;display:flex;align-items:center;justify-content:space-between;font-size:13px}.mix input{accent-color:var(--hot);width:95px;vertical-align:middle}
+#deck #toggle{background:var(--hot);color:#080819;border-radius:30px;padding:9px 16px;font-weight:bold}
+#deck.mini iframe{visibility:hidden}
+#deck button{min-height:38px}.track{display:flex;align-items:center;gap:14px;text-align:left;font-size:16px;color:var(--hot)}
+.track:hover{transform:translateX(5px);color:white}.track img{width:52px;border-radius:6px}
+@media(max-width:960px){nav{font-size:10px;gap:1.6vw}.cta{padding:14px 16px;font-size:10px}.sound{font-size:10px;padding:12px}.logo{width:58px}}
+@media(max-width:760px){header{padding-block:12px}nav{font-size:clamp(8px,2.3vw,11px);letter-spacing:.06em}.art{inset:0 0 17%;mask-image:linear-gradient(#000 58%,transparent)}.art img{object-position:42% 20%}.orbit{left:0;top:32%}#home:after{background:linear-gradient(#07071a77,transparent 24%,transparent 45%,#090917 89%)}h1{font-size:min(23vw,12svh);margin:16px 0 23px}h1 span{display:inline}#home{padding-bottom:95px}.gallery{grid-template-columns:1fr 1fr;gap:6px}.actions{gap:8px}.cta{padding:15px 12px;letter-spacing:.05em}#connect h2{font-size:15vw}.bottom{bottom:20px}.switch span{margin-right:0}}
+@media(max-width:360px){.cta{font-size:9px}.switch button{width:36px;height:36px}}
+@media(max-height:540px) and (orientation:landscape){.art{inset:0 0 0 35%;mask-image:linear-gradient(90deg,transparent,#000 30%)}h1{font-size:14vh}h1 span{display:inline}}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
-<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#connect">Connect</a></nav>
+<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Booking</a></nav>
 <button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
 <main><section id="home">
 <div class="art"><img alt="" fetchpriority="high" src="official.webp"></div><div class="orbit"></div>
-<div><div class="tag">✦ &nbsp; Independent artist &nbsp; / &nbsp; Haiti</div>
+<div><div class="tag">Haiti &nbsp; / &nbsp; Recording artist</div>
 <h1>Marc <span>Dee</span></h1>
 <div class="actions"><a class="cta primary" href="#music">▶ &nbsp; Listen now</a><a class="cta" href="#video">Watch video &nbsp; ↘</a></div></div>
-<div class="row bottom"><a href="#music"><b>↓</b>Scroll</a><a href="https://www.instagram.com/marcdee19/" target="_blank" rel="noopener noreferrer">@marcdee19 ↗</a></div></section>
+<div class="row bottom"><a href="#music"><b>↓</b>Scroll</a><div class="switch"><span>01 / 03</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div></div></section>
 <div class="ticker" aria-hidden="true"><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span></div>
-<section id="music"><div class="tag">01 &nbsp; / &nbsp; Music</div><h2>On rotation</h2>
-<div class="grid"><article><div class="cover"><img loading="lazy" src="Marc%20Dee1.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee feat. Haitian Mack</small><a href="https://music.apple.com/us/album/vakans-feat-haitian-mack-single/6790764166" target="_blank" rel="noopener noreferrer">Vakans <span>↗</span></a><iframe loading="lazy" title="Vakans on Apple Music" height="175" allow="autoplay; encrypted-media" src="https://embed.music.apple.com/us/album/vakans-feat-haitian-mack-single/6790764166?theme=dark"></iframe></article>
-<article><div class="cover"><img loading="lazy" src="COVER%201%20VINI%20PI%20PREM.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee</small><a href="https://music.apple.com/us/album/vini-pi-prem-single/6791337133" target="_blank" rel="noopener noreferrer">Vini Pi Prem <span>↗</span></a><iframe loading="lazy" title="Vini Pi Prem on Apple Music" height="175" allow="autoplay; encrypted-media" src="https://embed.music.apple.com/us/album/vini-pi-prem-single/6791337133?theme=dark"></iframe></article>
-<article><div class="cover"><img loading="lazy" src="MY%20COVER.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee</small><a href="https://music.apple.com/us/album/boss-lady-single/6767403809" target="_blank" rel="noopener noreferrer">Boss Lady <span>↗</span></a><iframe loading="lazy" title="Boss Lady on Apple Music" height="175" allow="autoplay; encrypted-media" src="https://embed.music.apple.com/us/album/boss-lady-single/6767403809?theme=dark"></iframe></article></div>
+<section id="music"><div class="tag">01 &nbsp; / &nbsp; Music</div><h2>Latest releases</h2>
+<div class="grid"><article><div class="cover"><img loading="lazy" src="Marc%20Dee1.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee feat. Haitian Mack</small><a href="https://music.apple.com/us/album/vakans-feat-haitian-mack-single/6790764166" target="_blank" rel="noopener noreferrer">Vakans <span>↗</span></a><button class="track">▶ &nbsp; Play track</button></article>
+<article><div class="cover"><img loading="lazy" src="COVER%201%20VINI%20PI%20PREM.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee</small><a href="https://music.apple.com/us/album/vini-pi-prem-single/6791337133" target="_blank" rel="noopener noreferrer">Vini Pi Prem <span>↗</span></a><button class="track">▶ &nbsp; Play track</button></article>
+<article><div class="cover"><img loading="lazy" src="MY%20COVER.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee</small><a href="https://music.apple.com/us/album/boss-lady-single/6767403809" target="_blank" rel="noopener noreferrer">Boss Lady <span>↗</span></a><button class="track">▶ &nbsp; Play track</button></article></div>
 <div class="platforms"><a href="https://open.spotify.com/artist/1XK7UiqG8O1iq3jsZWD6zw" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
 <a href="https://music.apple.com/gb/artist/marc-dee/1236935349" target="_blank" rel="noopener noreferrer">Apple Music <span aria-hidden="true">↗</span></a>
 <a href="https://www.deezer.com/us/artist/367815312" target="_blank" rel="noopener noreferrer">Deezer <span aria-hidden="true">↗</span></a>
@@ -51,15 +92,23 @@ h1 span{background-image:linear-gradient(155deg,#ffc092,#ff5935 35%,#fa2277 70%,
 <section id="video"><div class="tag">02 &nbsp; / &nbsp; Latest video</div><h2>Watch Marc Dee</h2>
 <button class="screen" aria-label="Play latest music video"><img loading="lazy" src="testting.webp" alt=""><span>▶</span></button>
 <div class="platforms"><a href="https://youtu.be/pikdrHy1AXE?si=7ZR7vR6gPq21aTJ5" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@marcdeee/featured">All videos ↗</a></div></section>
-<section id="about"><div class="portrait"><img loading="lazy" src="Marc%20Dee%20cover%20Album.webp" alt="Marc Dee in a blue suit"></div><div><div class="tag">03 &nbsp; / &nbsp; About</div><h2>My sound</h2><p>I’m Marc Dee, an independent Haitian artist. I blend konpa, dancehall, Afrobeats and reggae with smooth, late-night beats.</p><p>I write about the ups and downs of relationships and things I’ve lived through. When you hear a song of mine, I hope you recognize a little of your own story in it.</p></div></section>
-<section id="connect"><small>04 &nbsp; / &nbsp; CONNECT</small><h2>Find me on</h2><div class="links"><a href="https://www.instagram.com/marcdee19/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+<section id="about"><div class="portrait"><img loading="lazy" src="Marc%20Dee%20cover%20Album.webp" alt="Marc Dee in a blue suit"></div><div><div class="tag">03 &nbsp; / &nbsp; About</div><h2>My sound</h2><p>I’m Marc Dee, an independent Haitian artist. My sound blends the rhythms of konpa, dancehall, Afrobeats and reggae with smooth melodies and late-night beats.</p><p>I write about love as I’ve lived it, from the first spark to the hard conversations that come later. When you hear a song of mine, I hope you recognize a little of your own story in it.</p></div></section>
+<section id="gallery"><div class="tag">04 &nbsp; / &nbsp; Gallery</div><h2>In focus</h2><div class="gallery"><button aria-label="View portrait 1"><img loading="lazy" src="Marc%20Dee%20cover%20Album.webp" alt="Marc Dee in a blue suit"></button>
+<button aria-label="View portrait 2"><img loading="lazy" src="testting.webp" alt="Marc Dee in a black hoodie against red"></button>
+<button aria-label="View portrait 3"><img loading="lazy" src="Marc%20Dee1.webp" alt="Marc Dee in white with a straw hat"></button>
+<button aria-label="View portrait 4"><img loading="lazy" src="COVER%201%20VINI%20PI%20PREM.webp" alt="Marc Dee in a denim jacket"></button>
+<button aria-label="View portrait 5"><img loading="lazy" src="MY%20COVER.webp" alt="Marc Dee in an ochre jacket"></button>
+<button aria-label="View portrait 6"><img loading="lazy" src="official.webp" alt="Marc Dee under blue and purple lights"></button></div></section>
+<dialog aria-label="Photo viewer"><img alt=""><div class="row"><button aria-label="Previous image">←</button><button aria-label="Close gallery">×</button><button aria-label="Next image">→</button></div></dialog>
+<section id="connect"><small>05 &nbsp; / &nbsp; SOCIAL</small><h2>Find me on</h2><div class="links"><a href="https://www.instagram.com/marcdee19/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
 <a href="https://www.tiktok.com/@marcdee4?lang=en-GB" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
 <a href="https://www.youtube.com/@marcdeee/featured" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
 <a href="https://www.facebook.com/MarcDee20/" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
 <a href="https://x.com/MARCDEE20" target="_blank" rel="noopener noreferrer">X / Twitter <span aria-hidden="true">↗</span></a></div></section>
-</main><footer><span>© <span id="year"></span> Marc Dee</span><a href="#home">Back to top ↑</a></footer>
-<aside id="deck" hidden aria-label="SoundCloud player"><div class="row"><a href="https://soundcloud.com/marcdee20" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a><button id="mini">Minimize</button><button id="stop">Stop ✕</button></div></aside>
+<section id="booking"><div class="tag">06 &nbsp; / &nbsp; Contact</div><h2>Bookings & features</h2><p>For live shows, collaborations and press inquiries, email me at</p><a href="mailto:promadefilms@gmail.com" target="_blank" rel="noopener noreferrer">promadefilms@gmail.com ↗</a></section></main><footer><span>© <span id="year"></span> Marc Dee</span><a href="#home">Back to top ↑</a></footer>
+<aside id="deck" hidden aria-label="SoundCloud player"><div class="row"><button id="toggle">Play</button><button id="mini">Minimize</button><button id="stop">Close ×</button></div><div class="mix"><label>Volume <input type="range" min="0" max="100" value="65"></label> <a href="https://soundcloud.com/marcdee20/sets/marc-dee-good-vibes" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a></div></aside>
 <div id="wipe"></div>
+<script defer src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 document.querySelectorAll('img').forEach(img=>{
  function fallback(){
@@ -78,20 +127,56 @@ function compact(value){
  sound.setAttribute('aria-expanded',String(!value&&!deck.hidden));
  const frame=deck.querySelector('iframe');if(frame)frame.tabIndex=value?-1:0;
 }
-function stopPlayer(){
+function stopPlayer(){widget=null;ready=false;state(false);
  deck.querySelector('iframe')?.remove();deck.hidden=true;compact(false);sound.classList.remove('playing');
 }
-sound.onclick=()=>{
- if(!deck.hidden){compact(!deck.classList.contains('mini'));return}
- $('.videoFrame')?.remove();$('.screen').hidden=false;$('.screen').style.display='';
+const photos=[...document.querySelectorAll('.gallery img')],viewer=$('dialog');
+let slide=0,photo=0;
+function showPhoto(n){
+ photo=(n+photos.length)%photos.length;
+ $('dialog img').src=photos[photo].src;$('dialog img').alt=photos[photo].alt;
+ if(!viewer.open)viewer.showModal();
+}
+photos.forEach((img,i)=>img.parentElement.onclick=()=>showPhoto(i));
+const controls=viewer.querySelectorAll('button');
+controls[0].onclick=()=>showPhoto(photo-1);controls[1].onclick=()=>viewer.close();controls[2].onclick=()=>showPhoto(photo+1);
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showPhoto(photo-1);if(e.key==='ArrowRight')showPhoto(photo+1)};
+document.querySelectorAll('.switch button').forEach((btn,i)=>btn.onclick=()=>{
+ slide=(slide+(i?1:2))%3;
+ const img=$('.art img');img.src=photos[[5,3,1][slide]].src;
+ $('.switch span').textContent='0'+(slide+1)+' / 03';
+ if(!motion.matches)img.animate([{opacity:.3},{opacity:1}],{duration:500});
+});
+let widget,ready=false;
+const toggle=$('#toggle'), volume=$('.mix input');
+function state(playing){
+ toggle.textContent=playing?'Pause':'Play';sound.classList.toggle('playing',playing);
+}
+function start(track){
+ $('.videoFrame')?.remove();$('.screen').style.display='';
+ deck.hidden=false;compact(false);
+ if(widget&&ready){widget.skip(track);widget.play();return}
+ if(widget)return;
  const frame=document.createElement('iframe');
- frame.title='Marc Dee on SoundCloud';frame.allow='autoplay';frame.height=166;
- frame.src='https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fmarcdee20&color=%23ff5935&auto_play=true&show_comments=false&show_reposts=false';
- deck.hidden=false;deck.append(frame);compact(false);sound.classList.add('playing');
-};
+ frame.title='Marc Dee • Good Vibes';frame.allow='autoplay';frame.height=166;
+ frame.src='https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fmarcdee20%2Fsets%2Fmarc-dee-good-vibes&color=%2367f4ff&auto_play=false&show_comments=false&start_track='+track;
+ deck.append(frame);
+ if(!window.SC)return;
+ const player=widget=SC.Widget(frame),ev=SC.Widget.Events;
+ player.bind(ev.READY,()=>{if(widget!==player)return;ready=true;player.setVolume(+volume.value);player.skip(track);player.play()});
+ player.bind(ev.PLAY,()=>state(true));player.bind(ev.PAUSE,()=>state(false));player.bind(ev.FINISH,()=>state(false));
+}
+volume.oninput=()=>widget?.setVolume(+volume.value);
+toggle.onclick=()=>widget?.toggle();
+sound.onclick=()=>deck.hidden?start(0):compact(!deck.classList.contains('mini'));
+document.querySelectorAll('.track').forEach((btn,i)=>{
+ const n=[2,1,0][i],art=['BrQD8TAGogfI','GG8bM77rnBgH','eC0ZSyM1ogS5'][n];
+ const cover=new Image();cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();cover.src='https://i1.sndcdn.com/artworks-'+art+'-0-t50x50.jpg';btn.prepend(cover);
+ btn.onclick=()=>start(n);
+});
 mini.onclick=()=>compact(!deck.classList.contains('mini'));
 $('#stop').onclick=()=>{stopPlayer();sound.focus()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!deck.hidden){compact(true);sound.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.open&&!deck.hidden){compact(true);sound.focus()}});
 $('.screen').onclick=function(){
  stopPlayer();const video=document.createElement('iframe');video.title='Marc Dee music video';video.className='screen videoFrame';
  video.src='https://www.youtube-nocookie.com/embed/pikdrHy1AXE?autoplay=1&rel=0';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
@@ -104,7 +189,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{
  timer=setTimeout(()=>{const section=$(a.hash);history.pushState(null,'',a.hash);section.scrollIntoView({behavior:'instant'});section.tabIndex=-1;section.focus({preventScroll:true})},320);
 });
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');reveal.unobserve(e.target)}}));
-document.querySelectorAll('h2,article,.portrait,.links').forEach(el=>reveal.observe(el));
+document.querySelectorAll('h2,article,.portrait,.links,.gallery').forEach(el=>reveal.observe(el));
 function scrollEffects(){
  $('header').classList.toggle('dark',scrollY>25);
  if(!motion.matches)$('.art img').style.transform='translateY('+Math.min(innerHeight,scrollY)*.17+'px) scale(1.04)';
