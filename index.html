@@ -227,7 +227,7 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 @media(min-width:901px) and (max-width:1150px){#main-nav{gap:1.5vw;font-size:11px;letter-spacing:.06em}}
 @media(min-width:851px){#booking>div:first-of-type{position:sticky;top:125px}}
 @media(max-width:850px){#booking{gap:24px}#booking h2{margin:14px 0}#booking p{font-size:16px}#inquiry .requestModes button{font-size:13px}#booking .direct{gap:10px}}
-</style></head>
+</style><script defer src="metrics.js"></script></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
 <button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -309,7 +309,7 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@marcdeee/featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/MarcDee20/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
 <a target="_blank" rel="noopener noreferrer" href="https://x.com/MARCDEE20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>X / Twitter</a></div>
-<div class="credits"><span>© <span id="year"></span> Marc Dee. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+<div class="credits"><span>© <span id="year"></span> Marc Dee. All rights reserved.</span><button type="button" id="md-preferences">Cookie settings</button><a href="#home">Back to top ↑</a></div>
 </footer>
 <dialog id="shareBox" aria-labelledby="shareTitle">
 <div class="row"><h3 id="shareTitle">Share</h3><button aria-label="Close sharing" id="dismissShare">×</button></div>
@@ -441,7 +441,7 @@ function start(){
  if(!window.SC){toggle.hidden=true;$('.mix label').hidden=true;return}
  const player=widget=SC.Widget(frame),ev=SC.Widget.Events;
  player.bind(ev.READY,()=>{if(widget!==player)return;ready=true;player.setVolume(+volume.value);player.play()});
- player.bind(ev.PLAY,()=>widget===player&&state(true));player.bind(ev.PAUSE,()=>widget===player&&state(false));player.bind(ev.FINISH,()=>widget===player&&state(false));
+ player.bind(ev.PLAY,()=>{if(widget===player){state(true);document.dispatchEvent(new Event('md:music_play'))}});player.bind(ev.PAUSE,()=>widget===player&&state(false));player.bind(ev.FINISH,()=>widget===player&&state(false));
 }
 volume.oninput=()=>widget?.setVolume(+volume.value);
 toggle.onclick=()=>widget?.toggle();
@@ -584,6 +584,7 @@ inquiry.onsubmit=async e=>{
   const result=await response.json().catch(()=>({}));
   if(response.ok&&String(result.success)==='true'){
    const wasBooking=bookingMode(),lastTopic=topic.value;
+   document.dispatchEvent(new Event(wasBooking?'md:booking_request':'md:contact_request'));
    inquiry.reset();topic.value=lastTopic;fallbackText.hidden=true;
    inform(wasBooking?'Your booking request was submitted. The date is not reserved yet. Please wait for confirmation by email.':'Thank you. Your message was submitted to Marc Dee.');
   }else{
