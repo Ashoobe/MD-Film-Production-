@@ -741,7 +741,55 @@ const words={
   "Mesaj la kopye. Voye l bay info@marcdee.com."
  ]
 };
-const chooser=document.getElementById('md-lang'),storage='md.language';
+const storage='md.language';
+const control=document.querySelector('.md-lang');
+const wrapper=document.createElement('div');
+wrapper.className='md-lang';wrapper.setAttribute('data-static','');
+wrapper.innerHTML=`<button type="button" id="md-lang" aria-expanded="false" aria-controls="md-languages">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg><b></b>
+<svg width="12" height="12" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button>
+<div id="md-languages" role="group" hidden><strong></strong></div>`;
+const chooser=wrapper.querySelector('button');
+const list=wrapper.querySelector('#md-languages');
+const options=Array.from(control.querySelectorAll('option'),o=>{
+ const b=document.createElement('button');
+ b.type='button';b.lang=o.lang;b.value=o.value;
+ b.innerHTML='<small>'+o.value.toUpperCase()+'</small>'+o.textContent+'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l4 4 10-10"/></svg>';
+ list.append(b);return b;
+});
+control.replaceWith(wrapper);
+function place(){
+ if(list.hidden)return;
+ const rect=chooser.getBoundingClientRect();
+ const left=Math.min(document.documentElement.clientWidth-list.offsetWidth-12,Math.max(12,rect.right-list.offsetWidth));
+ list.style.left=left-rect.left+'px';
+}
+function openLanguages(open){
+ chooser.setAttribute('aria-expanded',String(open));
+ list.hidden=!open;
+ if(open)place();
+}
+chooser.onclick=()=>openLanguages(list.hidden);
+document.addEventListener('pointerdown',e=>{if(!wrapper.contains(e.target))openLanguages(false)});
+wrapper.addEventListener('focusout',e=>{if(!wrapper.contains(e.relatedTarget))openLanguages(false)});
+window.addEventListener('resize',place);
+wrapper.addEventListener('keydown',e=>{
+ const i=options.indexOf(e.target);
+ if(e.key==='Escape'&&!list.hidden){e.preventDefault();openLanguages(false);chooser.focus()}
+ if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
+  e.preventDefault();openLanguages(true);
+  const next=e.key==='Home'?0:e.key==='End'?2:i===-1?langs.indexOf(lang):(i+(e.key==='ArrowUp'?2:1))%3;
+  options[next].focus()
+ }
+});
+for(const item of options)item.onclick=()=>{
+ lang=item.value;openLanguages(false);chooser.focus();
+ try{localStorage.setItem(storage,lang)}catch{}
+ const url=new URL(location.href);
+ if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url)}
+ choose();
+};
+
 const langs=['en','fr','ht'];
 let lang='en';
 try{lang=localStorage.getItem(storage)||'en'}catch{}
@@ -767,26 +815,24 @@ function render(node,key=''){
 }
 function walk(n){
  if(n.nodeType===3){render(n);return}
- if(n.nodeType!==1||n.matches('style,script,svg,.md-lang,textarea,[data-static]'))return;
+ if(n.nodeType!==1||n.matches('style,script,svg,.md-lang,[data-static]'))return;
  for(const attr of attrs)if(n.hasAttribute(attr))render(n,attr);
- n.childNodes.forEach(walk);
+ if(n.tagName!=='TEXTAREA')n.childNodes.forEach(walk);
 }
 function choose(){
  document.documentElement.lang=lang;
- chooser.value=lang;chooser.previousElementSibling.textContent=lang.toUpperCase();
+ chooser.querySelector('b').textContent=lang.toUpperCase();
+ list.querySelector('strong').textContent=translate('Language');
+ list.setAttribute('aria-label',translate('Language'));
+ options.forEach(o=>o.setAttribute('aria-pressed',String(o.value===lang)));
+ const pdf=document.querySelector('a[download][href$=".pdf"]');
+ if(pdf)pdf.href='Marc-Dee-EPK'+(lang==='en'?'':'-'+lang.toUpperCase())+'.pdf';
  chooser.setAttribute('aria-label',translate('Language'));
  walk(document.title&&document.querySelector('title'));walk(document.body);
  const m=document.querySelector('#inquiry textarea[name="message"]');
  if(m)m.setCustomValidity('');
 }
 choose();
-chooser.addEventListener('change',()=>{
- lang=chooser.value;
- try{localStorage.setItem(storage,lang)}catch{}
- const url=new URL(location.href);
- if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url)}
- choose();
-});
 new MutationObserver(records=>{
  for(const m of records){
   if(m.target.parentElement?.closest('style,script,svg,.md-lang,textarea'))continue;
