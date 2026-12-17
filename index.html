@@ -65,7 +65,7 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 #deck button{min-height:38px}.track{display:flex;align-items:center;gap:14px;text-align:left;font-size:16px;color:var(--hot)}
 .track:hover{transform:translateX(5px);color:white}.track img{width:52px;border-radius:6px}
 @media(max-width:960px){nav{font-size:10px;gap:1.6vw}.cta{padding:14px 16px;font-size:10px}.sound{font-size:10px;padding:12px}.logo{width:58px}}
-@media(max-width:760px){header{padding-block:12px}nav{font-size:clamp(8px,2.3vw,11px);letter-spacing:.06em}.art{inset:0 0 17%;mask-image:linear-gradient(#000 58%,transparent)}.art img{object-position:42% 20%}.orbit{left:0;top:32%}#home:after{background:linear-gradient(#07071a77,transparent 24%,transparent 45%,#090917 89%)}h1{font-size:min(23vw,12svh);margin:16px 0 23px}h1 span{display:inline}#home{padding-bottom:95px}.gallery{grid-template-columns:1fr 1fr;gap:6px}.actions{gap:8px}.cta{padding:15px 12px;letter-spacing:.05em}#connect h2{font-size:15vw}.bottom{bottom:20px}.switch span{margin-right:0}}
+@media(max-width:760px){header{padding-block:12px}nav{font-size:clamp(8px,2.3vw,11px);letter-spacing:.06em}.art{inset:0 0 17%;mask-image:linear-gradient(#000 58%,transparent)}.art img{object-position:27% 20%}.orbit{left:0;top:32%}#home:after{background:linear-gradient(#07071a77,transparent 24%,transparent 45%,#090917 89%)}h1{font-size:min(23vw,12svh);margin:16px 0 23px}h1 span{display:inline}#home{padding-bottom:95px}.gallery{grid-template-columns:1fr 1fr;gap:6px}.actions{gap:8px}.cta{padding:15px 12px;letter-spacing:.05em}#connect h2{font-size:15vw}.bottom{bottom:20px}.switch span{margin-right:0}}
 @media(max-width:360px){.cta{font-size:9px}.switch button{width:36px;height:36px}}
 @media(max-height:540px) and (orientation:landscape){.art{inset:0 0 0 35%;mask-image:linear-gradient(90deg,transparent,#000 30%)}h1{font-size:14vh}h1 span{display:inline}}
 </style></head>
@@ -89,7 +89,7 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 <a href="https://www.deezer.com/us/artist/367815312" target="_blank" rel="noopener noreferrer">Deezer <span aria-hidden="true">↗</span></a>
 <a href="https://soundcloud.com/marcdee20" target="_blank" rel="noopener noreferrer">SoundCloud <span aria-hidden="true">↗</span></a>
 <a href="https://audiomack.com/marcdeee" target="_blank" rel="noopener noreferrer">Audiomack <span aria-hidden="true">↗</span></a></div></section>
-<section id="video"><div class="tag">02 &nbsp; / &nbsp; Latest video</div><h2>Watch Marc Dee</h2>
+<section id="video"><div class="tag">02 &nbsp; / &nbsp; Latest video</div><h2>Vini Pi Prem</h2>
 <button class="screen" aria-label="Play latest music video"><img loading="lazy" src="testting.webp" alt=""><span>▶</span></button>
 <div class="platforms"><a href="https://youtu.be/pikdrHy1AXE?si=7ZR7vR6gPq21aTJ5" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@marcdeee/featured">All videos ↗</a></div></section>
 <section id="about"><div class="portrait"><img loading="lazy" src="Marc%20Dee%20cover%20Album.webp" alt="Marc Dee in a blue suit"></div><div><div class="tag">03 &nbsp; / &nbsp; About</div><h2>My sound</h2><p>I’m Marc Dee, an independent Haitian artist. My sound blends the rhythms of konpa, dancehall, Afrobeats and reggae with smooth melodies and late-night beats.</p><p>I write about love as I’ve lived it, from the first spark to the hard conversations that come later. When you hear a song of mine, I hope you recognize a little of your own story in it.</p></div></section>
@@ -110,7 +110,7 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 <div id="wipe"></div>
 <script defer src="https://w.soundcloud.com/player/api.js"></script>
 <script>
-document.querySelectorAll('img').forEach(img=>{
+document.querySelectorAll('img[src]').forEach(img=>{
  function fallback(){
  if(img.dataset.fallback){img.style.visibility='hidden';return}
  img.dataset.fallback='true';
@@ -155,24 +155,24 @@ function state(playing){
 function start(track){
  $('.videoFrame')?.remove();$('.screen').style.display='';
  deck.hidden=false;compact(false);
- if(widget&&ready){widget.skip(track);widget.play();return}
- if(widget)return;
+ if(deck.querySelector('iframe')){stopPlayer();deck.hidden=false;compact(false)}
+ const path=['boss-lady','vini-pi-prem','vakans','sets/marc-dee-good-vibes'][track];
  const frame=document.createElement('iframe');
  frame.title='Marc Dee • Good Vibes';frame.allow='autoplay';frame.height=166;
- frame.src='https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fmarcdee20%2Fsets%2Fmarc-dee-good-vibes&color=%2367f4ff&auto_play=false&show_comments=false&start_track='+track;
+ frame.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/marcdee20/'+path)+'&color=%2367f4ff&auto_play=false&show_comments=false';
  deck.append(frame);
- if(!window.SC)return;
+ if(!window.SC){toggle.hidden=true;$('.mix label').hidden=true;return}
  const player=widget=SC.Widget(frame),ev=SC.Widget.Events;
- player.bind(ev.READY,()=>{if(widget!==player)return;ready=true;player.setVolume(+volume.value);player.skip(track);player.play()});
- player.bind(ev.PLAY,()=>state(true));player.bind(ev.PAUSE,()=>state(false));player.bind(ev.FINISH,()=>state(false));
+ player.bind(ev.READY,()=>{if(widget!==player)return;ready=true;player.setVolume(+volume.value);player.play()});
+ player.bind(ev.PLAY,()=>widget===player&&state(true));player.bind(ev.PAUSE,()=>widget===player&&state(false));player.bind(ev.FINISH,()=>widget===player&&state(false));
 }
 volume.oninput=()=>widget?.setVolume(+volume.value);
 toggle.onclick=()=>widget?.toggle();
-sound.onclick=()=>deck.hidden?start(0):compact(!deck.classList.contains('mini'));
+sound.onclick=()=>deck.hidden?start(3):compact(!deck.classList.contains('mini'));
 document.querySelectorAll('.track').forEach((btn,i)=>{
  const n=[2,1,0][i],art=['BrQD8TAGogfI','GG8bM77rnBgH','eC0ZSyM1ogS5'][n];
  const cover=new Image();cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();cover.src='https://i1.sndcdn.com/artworks-'+art+'-0-t50x50.jpg';btn.prepend(cover);
- btn.onclick=()=>start(n);
+ btn.setAttribute('aria-label','Play '+['Boss Lady','Vini Pi Prem','Vakans'][n]);btn.onclick=()=>start(n);
 });
 mini.onclick=()=>compact(!deck.classList.contains('mini'));
 $('#stop').onclick=()=>{stopPlayer();sound.focus()};
