@@ -3,6 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marc Dee — Official Artist Site</title>
 <meta name="description" content="Hear Marc Dee’s latest releases, watch his videos and connect with the independent Haitian artist.">
+<meta property="og:title" content="Marc Dee — Official Artist Site">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Listen to Marc Dee’s latest releases, watch Vini Pi Prem and get in touch for bookings and collaborations.">
+<meta property="og:image" content="https://ashoobe.github.io/MD-Film-Production-/official.webp">
+<meta property="og:image:alt" content="Marc Dee under blue and purple lights">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#100d13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -159,6 +165,39 @@ article .share{margin-top:20px}
  .credits{font-size:12px;align-items:start}.credits span:first-child{max-width:60%}
  #shareBox{padding:18px}.networks{font-size:13px;gap:8px}
 }
+
+.home-platforms,.home-platforms>div{display:flex;align-items:center}
+.home-platforms{gap:clamp(18px,2.6vw,48px)}
+.home-platforms>div+div{border-left:1px solid #ffffff45;padding-left:clamp(18px,2.6vw,48px)}
+.home-platforms strong{color:var(--hot);font-size:11px;letter-spacing:.16em;margin-right:13px}
+.home-platforms a{width:clamp(44px,3.6vw,60px);height:46px;justify-content:center;color:white;border-radius:50%;position:relative}
+.home-platforms svg{width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 2px 6px #0007)}
+.home-platforms a:is(:hover,:focus-visible){transform:translateY(-3px);color:var(--hot)}
+.home-platforms a:after{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#151328;color:white;font-size:12px;letter-spacing:0;text-transform:none;padding:6px 10px;white-space:nowrap;border:var(--hair);border-radius:8px;content:attr(aria-label);opacity:0;pointer-events:none}
+.home-platforms a:focus-visible:after{opacity:1}
+@media(hover:hover){.home-platforms a:hover:after{opacity:1}}
+@media(min-width:761px){.bottom>a{display:none}}
+@media(min-width:761px) and (max-width:1050px){
+ .home-platforms{flex-direction:column;align-items:start;gap:0}
+ .home-platforms strong{width:66px}
+ .home-platforms>div+div{border:none;padding:0}
+ #home{padding-bottom:145px}.bottom{bottom:18px;align-items:end}
+}
+@media(max-width:760px){
+ .bottom.row{display:grid;grid-template-columns:1fr auto;row-gap:9px;bottom:14px}
+ .home-platforms{grid-column:1/-1;display:grid;gap:0;border-top:var(--hair);border-bottom:var(--hair)}
+ .home-platforms>div{display:grid;grid-template-columns:clamp(60px,17vw,100px) repeat(5,1fr)}
+ .home-platforms>div+div{padding:0;border-left:0}
+ .home-platforms strong{font-size:10px;margin:0}
+ .home-platforms a{width:100%;height:44px}
+ .home-platforms svg{width:20px;height:20px}
+ #home{padding-bottom:178px;min-height:max(100svh,690px)}
+ #home:after{background:linear-gradient(#07071a77,transparent 22%,transparent 37%,#090917 80%)}
+ .art{bottom:28%}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:760px){
+ #home{min-height:490px;padding-top:85px}.art{bottom:0}
+}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
@@ -170,7 +209,7 @@ article .share{margin-top:20px}
 <div><div class="tag">Haiti &nbsp; / &nbsp; Recording artist</div>
 <h1>Marc <span>Dee</span></h1>
 <div class="actions"><a class="cta primary" href="#music">▶ &nbsp; Listen now</a><a class="cta" href="#video">Watch video &nbsp; ↘</a></div></div>
-<div class="row bottom"><a href="#music"><b>↓</b>Scroll</a><div class="switch"><span>01 / 03</span><button aria-label="Previous photo">←</button><button id="rotation" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><button aria-label="Next photo">→</button></div></div></section>
+<div class="row bottom"><div class="home-platforms"><div role="group" aria-label="Music platforms"><strong>Listen</strong></div><div role="group" aria-label="Social media"><strong>Follow</strong></div></div><a href="#music"><b>↓</b>Scroll</a><div class="switch"><span>01 / 03</span><button aria-label="Previous photo">←</button><button id="rotation" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><button aria-label="Next photo">→</button></div></div></section>
 <div class="ticker" aria-hidden="true"><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span><span>Konpa &nbsp; ✦ &nbsp; Dancehall &nbsp; ✦ &nbsp; Afrobeats &nbsp; ✦ &nbsp; Reggae &nbsp; ✦ &nbsp; </span></div>
 <section id="music"><div class="tag">01 &nbsp; / &nbsp; Music</div><h2>Latest releases</h2>
 <div class="grid"><article><div class="cover"><img loading="lazy" src="Marc%20Dee1.webp" alt="Marc Dee"></div><small>2026 &nbsp; / &nbsp; Marc Dee feat. Haitian Mack</small><a href="https://music.apple.com/us/album/vakans-feat-haitian-mack-single/6790764166" target="_blank" rel="noopener noreferrer">Vakans <span>↗</span></a><button class="track">▶ &nbsp; Preview on Apple Music</button><button type="button" class="share" data-title="Vakans" aria-label="Share Vakans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Share</button></article>
@@ -241,6 +280,17 @@ article .share{margin-top:20px}
 <div id="wipe"></div>
 <script defer src="https://w.soundcloud.com/player/api.js"></script>
 <script>
+
+// Reuse the verified footer destinations and SVGs in the hero.
+document.querySelectorAll('footer .channels').forEach((group,index)=>{
+ const target=document.querySelectorAll('.home-platforms>div')[index];
+ group.querySelectorAll('a').forEach(link=>{
+  const icon=link.cloneNode(true);
+  icon.setAttribute('aria-label',link.textContent.trim());
+  icon.replaceChildren(icon.querySelector('svg'));
+  target.append(icon);
+ });
+});
 document.querySelectorAll('img[src]').forEach(img=>{
  function fallback(){
  if(img.dataset.fallback){img.style.visibility='hidden';return}
