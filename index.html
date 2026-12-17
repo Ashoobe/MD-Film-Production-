@@ -70,10 +70,32 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 @media(max-height:540px) and (orientation:landscape){.art{inset:0 0 0 35%;mask-image:linear-gradient(90deg,transparent,#000 30%)}h1{font-size:14vh}h1 span{display:inline}}
 #single{width:min(510px,94vw);border-radius:15px}#single .row{padding:10px 15px}#single::backdrop{background:#050415de}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.art img{object-position:22% 28%}}
+ 
+#booking{display:grid;grid-template-columns:1fr 1.12fr;gap:5vw;align-items:center;background:radial-gradient(ellipse at 10% 40%,#34144f,transparent 55%),radial-gradient(ellipse at bottom right,#182d65,transparent 65%)}
+#booking h2{font-size:clamp(54px,7vw,130px);margin:24px 0;line-height:1.02}
+#booking h2 span{display:block;color:var(--hot)}
+#booking p{font-size:clamp(17px,1.4vw,24px);max-width:34em;color:#dbd6eb;letter-spacing:0}
+#booking .direct{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:32px}
+#booking .direct a{display:inline-flex;align-items:center;gap:12px;font-size:clamp(17px,1.6vw,28px);margin:0;border:none}
+.direct svg{width:23px;height:23px;fill:none;stroke:var(--hot);stroke-width:1.6;stroke-linejoin:round}
+#inquiry{background:#11122cdb;border:var(--hair);border-radius:22px;padding:clamp(20px,3vw,48px);display:grid;gap:20px;min-width:0}
+#inquiry h3{font-size:clamp(24px,2.1vw,38px);letter-spacing:-.04em;margin:0}
+#inquiry label{display:grid;gap:8px;font-size:15px;font-weight:bold;min-width:0}
+#inquiry input,#inquiry textarea,#inquiry select{box-sizing:border-box;min-width:0;width:100%;background:#090b20;color:white;border:1px solid #ffffff45;border-radius:9px;padding:13px;font:400 16px 'Space Grotesk',sans-serif;color-scheme:dark}
+#inquiry textarea{resize:vertical;min-height:120px}
+#inquiry :is(input,textarea,select):focus{outline:2px solid var(--hot);outline-offset:1px}
+#inquiry .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#inquiry p{font-size:14px;line-height:1.5}
+#inquiry .actions{align-items:center;gap:18px}
+#inquiry .cta{font-size:12px;padding:16px 20px}
+#copyNote{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#inquiry [hidden]{display:none}
+@media(max-width:1080px){#inquiry .pair{grid-template-columns:1fr}}
+@media(max-width:850px){#booking{grid-template-columns:1fr;gap:36px}#booking h2 span{display:inline}#booking h2{font-size:clamp(43px,9.5vw,75px)}#booking .direct{margin-top:21px}#inquiry{gap:16px}}
 </style></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
-<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Booking</a></nav>
+<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Contact</a></nav>
 <button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
 <main><section id="home">
 <div class="art"><img alt="" fetchpriority="high" src="official.webp"></div><div class="orbit"></div>
@@ -107,7 +129,25 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 <a href="https://www.youtube.com/@marcdeee/featured" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
 <a href="https://www.facebook.com/MarcDee20/" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
 <a href="https://x.com/MARCDEE20" target="_blank" rel="noopener noreferrer">X / Twitter <span aria-hidden="true">↗</span></a></div></section>
-<section id="booking"><div class="tag">06 &nbsp; / &nbsp; Contact</div><h2>Bookings & features</h2><p>For live shows, collaborations and press inquiries, email me at</p><a href="mailto:promadefilms@gmail.com" target="_blank" rel="noopener noreferrer">promadefilms@gmail.com ↗</a></section><dialog id="single" aria-label="Apple Music preview"><div class="row"><strong>Apple Music</strong><button aria-label="Close preview">×</button></div></dialog></main><footer><span>© <span id="year"></span> Marc Dee</span><a href="#home">Back to top ↑</a></footer>
+<section id="booking" aria-labelledby="bookingTitle">
+<div><div class="tag">06 &nbsp; / &nbsp; Contact</div>
+<h2 id="bookingTitle">Bookings <span>& features</span></h2>
+<p>Want to book a show, work on a song together or set up an interview? Get in touch.</p>
+<div class="direct">
+<a id="bookingEmail" href="mailto:Marcdee199@gmail.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Marcdee199@gmail.com</a>
+<a href="tel:+447815554725" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 3-3 3A19 19 0 0 1 2 5q0-3 3-3Z"/></svg>+44 7815 554725</a>
+</div></div>
+<form id="inquiry">
+<h3>Contact Marc Dee</h3>
+<div class="pair"><label>Your name<input name="sender" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+<label>Your email<input type="email" name="reply" autocomplete="email" maxlength="150" required></label></div>
+<label>What’s this about?<select name="topic" required><option value="">Choose a topic</option><option>Live booking</option><option>Collaboration or feature</option><option>Press or interview</option><option>General inquiry</option></select></label>
+<label>Message<textarea name="note" rows="4" maxlength="1000" required placeholder="For bookings, include the date, city and venue."></textarea></label>
+<p>Open your email app to review and send your message.</p>
+<div class="actions"><button class="cta primary" type="submit">Open email app ↗</button><button type="button" id="copyNote">Copy message</button></div>
+<p role="status" id="feedback" hidden></p>
+<textarea readonly aria-label="Message to copy" hidden id="copyFallback"></textarea>
+</form></section><dialog id="single" aria-label="Apple Music preview"><div class="row"><strong>Apple Music</strong><button aria-label="Close preview">×</button></div></dialog></main><footer><span>© <span id="year"></span> Marc Dee</span><a href="#home">Back to top ↑</a></footer>
 <aside id="deck" hidden aria-label="SoundCloud player"><div class="row"><button id="toggle">Play</button><button id="mini">Minimize</button><button id="stop">Close ×</button></div><div class="mix"><label>Volume <input type="range" min="0" max="100" value="65"></label> <a href="https://soundcloud.com/marcdee20/sets/marc-dee-good-vibes" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a></div></aside>
 <div id="wipe"></div>
 <script defer src="https://w.soundcloud.com/player/api.js"></script>
@@ -209,4 +249,27 @@ function scrollEffects(){
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current?.id));
 }
 addEventListener('scroll',scrollEffects,{passive:true});scrollEffects();
+ 
+const inquiry=$('#inquiry'),feedback=$('#feedback'),fallbackText=$('#copyFallback');
+function draft(){
+ const fields=inquiry.elements;
+ fields.note.setCustomValidity(fields.note.value.trim()?'':'Please enter a message.');
+ if(!inquiry.reportValidity())return;
+ const subject='Marc Dee | '+fields.topic.value;
+ const body=fields.note.value.trim()+'\r\n\r\n'+fields.sender.value.trim()+'\r\n'+fields.reply.value.trim();
+ return {subject,body};
+}
+function inform(text){feedback.hidden=false;feedback.textContent=text}
+inquiry.oninput=()=>{inquiry.elements.note.setCustomValidity('');feedback.hidden=true;fallbackText.hidden=true};
+inquiry.onsubmit=e=>{
+ e.preventDefault();const message=draft();if(!message)return;
+ inform('Finish sending in your email app. If it didn’t open, copy your message and email it to '+$('#bookingEmail').textContent.trim()+'.');
+ location.href=$('#bookingEmail').href+'?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
+};
+$('#copyNote').onclick=async()=>{
+ const message=draft();if(!message)return;
+ const text=message.subject+'\n\n'+message.body;
+ try{await navigator.clipboard.writeText(text);inform('Message copied. Paste it into an email to '+$('#bookingEmail').textContent.trim()+'.')}
+ catch{fallbackText.value=text;fallbackText.hidden=false;fallbackText.select();inform('Copy the selected message into your email app.')}
+};
 </script></body></html>
