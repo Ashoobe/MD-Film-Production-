@@ -110,7 +110,7 @@ dialog img{display:block;max-width:94vw;max-height:82svh;margin:auto}dialog .row
 @media(max-width:850px){#booking{grid-template-columns:1fr;gap:36px}#booking h2 span{display:inline}#booking h2{font-size:clamp(43px,9.5vw,75px)}#booking .direct{margin-top:21px}#inquiry{gap:16px}}
 
 .menu-toggle,.mobile-home{display:none}
-@media(max-width:900px){
+@media(max-width:1100px){
  html{scroll-padding-top:70px}
  header{flex-wrap:nowrap;gap:12px;padding-block:12px}
  header:has(.menu-toggle[aria-expanded="true"]){z-index:8;background:#090a1cf7}
@@ -227,12 +227,12 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 @media(min-width:901px) and (max-width:1150px){#main-nav{gap:1.5vw;font-size:11px;letter-spacing:.06em}}
 @media(min-width:851px){#booking>div:first-of-type{position:sticky;top:125px}}
 @media(max-width:850px){#booking{gap:24px}#booking h2{margin:14px 0}#booking p{font-size:16px}#inquiry .requestModes button{font-size:13px}#booking .direct{gap:10px}}
-</style><script defer src="metrics.js"></script></head>
+</style><link rel="stylesheet" href="site-lang.css"><script defer src="site-lang.js"></script><script defer src="metrics.js"></script></head>
 <body><header>
 <a href="#home" class="logo" aria-label="Marc Dee home"><svg viewBox="0 0 100 42" aria-hidden="true"><path d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></svg></a>
 <button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav id="main-nav" aria-label="Main"><a class="mobile-home" href="#home">Home</a><a href="#music">Music</a><a href="#video">Video</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#connect">Social</a><a href="#booking">Booking</a><a href="#contact">Contact</a></nav>
-<button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
+<label class="md-lang"><span aria-hidden="true">EN</span><select aria-label="Language" id="md-lang"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="ht" lang="ht">Kreyòl ayisyen</option></select></label><button class="sound" aria-controls="deck" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Music player</button></header>
 <main><section id="home">
 <div class="art"><img class="shown" alt="" fetchpriority="high" src="official.webp"><img alt="" fetchpriority="low" src="COVER%201%20VINI%20PI%20PREM.webp"><img alt="" fetchpriority="low" src="testting.webp"></div><div class="orbit"></div>
 <div><div class="tag">Haiti &nbsp; / &nbsp; Recording artist</div>
@@ -282,17 +282,17 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 <p id="bookingNotice">Tell us about your event. Your date is reserved only after Marc confirms availability and terms.</p>
 <div class="pair"><label>Your name<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
 <label>Your email<input type="email" name="email" autocomplete="email" maxlength="150" required></label></div>
-<label id="generalTopic" hidden>What’s this about?<select name="topic" required><option>Live booking</option><option>Collaboration or feature</option><option>Press or interview</option><option>General inquiry</option></select></label>
+<label id="generalTopic" hidden>What’s this about?<select name="topic" required><option value="Live booking">Live booking</option><option value="Collaboration or feature">Collaboration or feature</option><option value="Press or interview">Press or interview</option><option value="General inquiry">General inquiry</option></select></label>
 <fieldset id="eventFields">
 <legend>Event details</legend>
-<div class="pair"><label>Event type<select name="Event type" required><option value="">Select event type</option><option>Concert</option><option>Festival</option><option>Club night</option><option>Wedding</option><option>Private party</option><option>Corporate event</option><option>Other</option></select></label>
+<div class="pair"><label>Event type<select name="Event type" required><option value="">Select event type</option><option value="Concert">Concert</option><option value="Festival">Festival</option><option value="Club night">Club night</option><option value="Wedding">Wedding</option><option value="Private party">Private party</option><option value="Corporate event">Corporate event</option><option value="Other">Other</option></select></label>
 <div><label>Event date<input type="date" name="Event date" required></label><label class="flexDate"><input type="checkbox" name="Flexible date" value="Yes"> Date is flexible</label></div></div>
 <div class="pair"><label>City and country<input name="Location" maxlength="120" required pattern=".*\S.*" placeholder="London, UK"></label><label>Venue (optional)<input name="Venue" maxlength="120"></label></div>
 <div class="pair"><label>Guests (optional)<input type="number" name="Estimated guests" min="1" step="1" placeholder="250"></label><label>Budget (optional)<input name="Budget" maxlength="70" placeholder="Amount and currency"></label></div>
 <label>Phone (optional)<input type="tel" name="Phone" autocomplete="tel" maxlength="40" placeholder="Include country code"></label>
 </fieldset>
 <label><span id="messageLabel">About your event</span><textarea name="message" rows="4" maxlength="1000" required placeholder="Share the planned time, set length and any special requests."></textarea></label>
-<p>Your inquiry goes to info@marcdee.com through Web3Forms.</p>
+<p>Your inquiry goes to info@marcdee.com through Web3Forms. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
 <div class="actions"><button class="cta primary" type="submit">Request booking</button><button type="button" id="copyNote">Copy message</button></div>
 <p role="status" id="feedback" hidden></p>
 <textarea readonly aria-label="Message to copy" hidden id="copyFallback"></textarea>
@@ -309,8 +309,8 @@ section#booking{padding-top:clamp(40px,5vw,88px)}
 <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@marcdeee/featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/MarcDee20/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
 <a target="_blank" rel="noopener noreferrer" href="https://x.com/MARCDEE20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>X / Twitter</a></div>
-<div class="credits"><span>© <span id="year"></span> Marc Dee. All rights reserved.</span><button type="button" id="md-preferences">Cookie settings</button><a href="#home">Back to top ↑</a></div>
-</footer>
+<div class="credits"><span>© <span id="year"></span> Marc Dee. All rights reserved.</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a><button type="button" id="md-preferences">Cookie settings</button><a href="#home">Back to top ↑</a></div>
+<div class="md-credit"><span>Designed and developed by</span> <a href="https://ashoobe.github.io/my-profile-website/" target="_blank" rel="noopener noreferrer">Hlay Aliotte</a></div></footer>
 <dialog id="shareBox" aria-labelledby="shareTitle">
 <div class="row"><h3 id="shareTitle">Share</h3><button aria-label="Close sharing" id="dismissShare">×</button></div>
 <input id="sharedURL" aria-label="Link to share" readonly>
@@ -345,7 +345,7 @@ document.querySelectorAll('img[src]').forEach(img=>{
 const $=s=>document.querySelector(s), deck=$('#deck'), sound=$('.sound'), mini=$('#mini'), motion=matchMedia('(prefers-reduced-motion: reduce)');
 $('#year').textContent=new Date().getFullYear();
 
-const menuButton=$('.menu-toggle'),mainNav=$('#main-nav'),smallScreen=matchMedia('(max-width:900px)');
+const menuButton=$('.menu-toggle'),mainNav=$('#main-nav'),smallScreen=matchMedia('(max-width:1100px)');
 function setMenu(open){
  menuButton.setAttribute('aria-expanded',String(open));
  menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');
@@ -491,7 +491,7 @@ const inquiry=$('#inquiry'),feedback=$('#feedback'),fallbackText=$('#copyFallbac
 function draft(){
  const fields=inquiry.elements;
  updateDate();
- fields.message.setCustomValidity(fields.message.value.trim()?'':'Please enter a message.');
+ fields.message.setCustomValidity(fields.message.value.trim()?'':window.mdText('Please enter a message.'));
  if(!inquiry.reportValidity())return;
  const subject='Marc Dee | '+fields.topic.value+(bookingMode()?' | '+(flexDate.checked?'Flexible date':eventDate.value):'');
  const summary=bookingMode()?Array.from(eventFields.elements).filter(el=>!el.disabled&&el.value.trim()&&(el.type!=='checkbox'||el.checked)).map(el=>el.name+': '+el.value.trim()).join('\r\n')+'\r\n\r\n':'';
@@ -568,7 +568,7 @@ inquiry.onsubmit=async e=>{
  if(!message)return;
  const data=new FormData(inquiry);
  if(data.get('botcheck'))return;
- data.set('subject',message.subject);
+ data.set('subject',message.subject+(bookingMode()?' | '+document.documentElement.lang.toUpperCase():''));
  data.set('from_name','Marc Dee Website');
  const controls=[...inquiry.elements].filter(x=>!x.disabled);
  controls.forEach(x=>x.disabled=true);
@@ -576,7 +576,7 @@ inquiry.onsubmit=async e=>{
  inform('Sending your message…');
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),25000);
- const help=' Your message is still here. Copy it and email info@marcdee.com directly.';
+ const help=' Please copy your message and email info@marcdee.com.';
  try{
   const response=await fetch(inquiry.action,{
    method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,credentials:'omit'
@@ -588,7 +588,7 @@ inquiry.onsubmit=async e=>{
    inquiry.reset();topic.value=lastTopic;fallbackText.hidden=true;
    inform(wasBooking?'Your booking request was submitted. The date is not reserved yet. Please wait for confirmation by email.':'Thank you. Your message was submitted to Marc Dee.');
   }else{
-   inform('The form service could not confirm submission ('+response.status+').'+help);
+   inform('Could not confirm submission.'+help);
   }
  }catch(error){
   inform((error.name==='AbortError'?'The request timed out.':'Could not reach the form service.')+help);
