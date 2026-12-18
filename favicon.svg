@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="25" fill="#09091b"/><g transform="translate(8 31) scale(1.06 1.4)"><path fill="#67f4ff" d="M0 41 10 1h13l5 19L43 1h13L46 41H34l5-20-16 19-5-19-5 20zm51 0 7-28h13l-4 17h5c14 0 19-18 6-18H58L61 1h19c31 0 22 40-9 40z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 944" width="944" height="944">
+  <title>Marc Dee</title>
+  <rect width="944" height="944" rx="176" fill="#000"/>
+  <g transform="translate(-324 -20)" fill="#fff">
+    <path d="M382 320 585.5 494 772 321H838V575L740 663H672L772 424 585.5 586.5 463 479V663H382Z"/>
+    <path d="M857 322H1033C1134 322 1209.5 395 1209.5 492S1135 663 1030 663H770L853 594H1030C1085 594 1124.5 550 1124.5 492S1085 392.5 1030 392.5H857Z"/>
+  </g>
+</svg>
